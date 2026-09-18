@@ -16,7 +16,7 @@
 - [x] Telemetry statistics (how many time the scrapper hits http error code etc..)
 - [x] Adaptive rate limiting
 - [ ] SQLite database
-- [ ] Parse specifications
+- [x] Parse specifications
 - [ ] Search CLI
 - [ ] Data Cleaning
 
