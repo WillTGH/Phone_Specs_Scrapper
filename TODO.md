@@ -1,24 +1,25 @@
 # Scrapper
 
-- [x] HTML caching
-- [x] JSON caching
-- [x] Retry logic
-- [x] Random batch size
-- [x] Random rest periods
-- [x] Cache-aware parser
+- [o] HTML caching
+- [o] JSON caching
+- [o] Retry logic
+- [o] Random batch size
+- [o] Random rest periods
+- [o] Cache-aware parser
 
 # In Progress
 
-- [ ] Finish downloading all phone pages
+- [x] Finish downloading all phone pages
 
 # Next
 
-- [x] Telemetry statistics (how many time the scrapper hits http error code etc..)
-- [x] Adaptive rate limiting
+- [o] Telemetry statistics (how many time the scrapper hits http error code etc..)
+- [o] Adaptive rate limiting
 - [ ] SQLite database
-- [x] Parse specifications
+- [o] Parse specifications
+- [ ] Optimize Parser Using Single-Pass Way
 - [ ] Search CLI
-- [ ] Data Cleaning
+- [o] Data Cleaning
 
 # Future
 
