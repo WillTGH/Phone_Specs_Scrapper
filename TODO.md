@@ -15,9 +15,9 @@
 
 - [o] Telemetry statistics (how many time the scrapper hits http error code etc..)
 - [o] Adaptive rate limiting
-- [ ] SQLite database
+- [o] SQL database
 - [o] Parse specifications
-- [ ] Optimize Parser Using Single-Pass Way
+- [o] Optimize Parser Using Single-Pass Way
 - [ ] Search CLI
 - [o] Data Cleaning
 
