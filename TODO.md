@@ -18,6 +18,7 @@
 - [o] SQL database
 - [o] Parse specifications
 - [o] Optimize Parser Using Single-Pass Way
+- [o] Release date format
 - [ ] Search CLI
 - [o] Data Cleaning
 

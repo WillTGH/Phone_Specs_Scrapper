@@ -2,6 +2,25 @@ from lxml import html
 from pathlib import Path
 import re
 
+#.py files
+from date_dictionary import months_dict
+
+def parse_release(text):
+    m = re.search(r"(\d{4})(?:,\s*([A-Za-z]+)(?:\s+(\d{1,2}))?)?", text)
+    if not m:
+        return "Cancelled"
+    year, month, day = m.groups()
+    parts = [year]
+    if month:
+        # match on the first 3 letters, so "March", "Mar" and "Sept" all work
+        num = next((v for k, v in months_dict.items()
+                    if k[:3].lower() == month[:3].lower()), None)
+        if num:
+            parts.append(num)
+            if day:
+                parts.append(day.zfill(2))
+    return "-".join(parts)
+
 def detailed_level_parsing(html_content, phone_name):
     phone_specs = []
 
@@ -17,7 +36,7 @@ def detailed_level_parsing(html_content, phone_name):
     release_date = re.split(r"[.]", release_date if release_date != "No release date found" else release_date)
     release_date = [data for data in release_date if data not in ['Released', '']]
     # print(release_date) 
-    phone_specs.append({"release_date": release_date})
+    phone_specs.append({"release_date": parse_release(release_date[0])})
 
     # ?network
     network = html_content.xpath('//a[@data-spec="nettech"]')
@@ -53,7 +72,7 @@ def detailed_level_parsing(html_content, phone_name):
     sim = re.split(r"[·]", sim)
     sim = [data for data in sim if data not in ['']]
     # print(sim)
-    phone_specs.append({"sim": sim})
+    phone_specs.append({"sim": sim[0]})
 
     # *other
     body_other = html_content.xpath('//td[@data-spec="bodyother"]')
